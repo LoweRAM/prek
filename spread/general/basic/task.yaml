@@ -1,18 +1,11 @@
-summary: Basic CLI smoke tests and config validation for prek
+summary: Basic CLI smoke tests, config validation, and hook execution for prek
 
 execute: |
-  prek --version
-  prek --help >/dev/null
-  prek cache dir >/dev/null
-
   # Strictly confined snaps cannot access host /tmp or top-level dotfiles in /home/*/
   basedir="$(mktemp -d /home/prek-test.XXXXXX)"
   trap 'rm -rf "$basedir"' EXIT
   workdir="$basedir/work"
   mkdir -p "$workdir"
   cd "$workdir"
-  git init -q
 
-  prek sample-config --file .pre-commit-config.yaml
-  test -s .pre-commit-config.yaml
-  prek validate-config .pre-commit-config.yaml
+  "$PROJECT_PATH/test.sh"
