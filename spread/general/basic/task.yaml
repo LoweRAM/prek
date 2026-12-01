@@ -5,9 +5,12 @@ execute: |
   prek --help >/dev/null
   prek cache dir >/dev/null
 
-  tmpdir="$(mktemp -d)"
-  trap 'rm -rf "$tmpdir"' EXIT
-  cd "$tmpdir"
+  # Strictly confined snaps cannot access host /tmp or top-level dotfiles in /home/*/
+  basedir="$(mktemp -d /home/prek-test.XXXXXX)"
+  trap 'rm -rf "$basedir"' EXIT
+  workdir="$basedir/work"
+  mkdir -p "$workdir"
+  cd "$workdir"
   git init -q
 
   prek sample-config --file .pre-commit-config.yaml
