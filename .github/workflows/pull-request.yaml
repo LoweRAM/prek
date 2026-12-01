@@ -27,6 +27,12 @@ jobs:
         uses: actions/checkout@v6
 
       - name: 🧪 Build and test snap
+        id: pack
         uses: canonical/craft-actions/snapcraft/pack@v1
         with:
           test: true
+
+      - name: 🔍 Review the built snap
+        uses: snapcrafters/ci/review-snap@main
+        with:
+          snap: ${{ steps.pack.outputs.snaps }}
