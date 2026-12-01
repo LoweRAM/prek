@@ -12,15 +12,35 @@ concurrency:
 
 jobs:
   build:
-    name: 🧪 Build snap on amd64
+    name: 🧪 Build and test snap on amd64
     runs-on: ubuntu-latest
     steps:
-      - name: 🧪 Build snap on amd64
-        uses: snapcrafters/ci/test-snap-build@main
+      - name: Checkout the source
+        uses: actions/checkout@v6
+
+      - name: Setup snapcraft and LXD
+        run: |
+          sudo snap install snapcraft --classic
+          if ! lxc list &>/dev/null; then
+            sudo lxd init --auto
+          fi
+
+      - name: 🧪 Build and test snap on amd64
+        run: snapcraft test
 
   build-arm:
-    name: 🧪 Build snap on arm64
+    name: 🧪 Build and test snap on arm64
     runs-on: ubuntu-24.04-arm
     steps:
-      - name: 🧪 Build snap on arm64
-        uses: snapcrafters/ci/test-snap-build@main
+      - name: Checkout the source
+        uses: actions/checkout@v6
+
+      - name: Setup snapcraft and LXD
+        run: |
+          sudo snap install snapcraft --classic
+          if ! lxc list &>/dev/null; then
+            sudo lxd init --auto
+          fi
+
+      - name: 🧪 Build and test snap on arm64
+        run: snapcraft test

@@ -1,0 +1,15 @@
+summary: Basic CLI smoke tests and config validation for prek
+
+execute: |
+  prek --version
+  prek --help >/dev/null
+  prek cache dir >/dev/null
+
+  tmpdir="$(mktemp -d)"
+  trap 'rm -rf "$tmpdir"' EXIT
+  cd "$tmpdir"
+  git init -q
+
+  prek sample-config --file .pre-commit-config.yaml
+  test -s .pre-commit-config.yaml
+  prek validate-config .pre-commit-config.yaml

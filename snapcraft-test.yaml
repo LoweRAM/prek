@@ -1,0 +1,20 @@
+backends:
+  craft:
+    type: craft
+    systems:
+      - ubuntu-24.04
+
+suites:
+  spread/general/:
+    summary: General integration tests for prek
+    prepare: |
+      snap install "$CRAFT_ARTIFACT" --dangerous
+      snap connect prek:removable-media || true
+      snap connect prek:ssh-keys || true
+    restore: |
+      snap remove prek --purge --terminate
+
+exclude:
+  - .git
+
+kill-timeout: 1h
