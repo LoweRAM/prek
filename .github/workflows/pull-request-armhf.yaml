@@ -17,12 +17,7 @@ jobs:
       - name: Checkout the source
         uses: actions/checkout@v6
 
-      - name: Setup snapcraft and LXD
-        run: |
-          sudo snap install snapcraft --classic
-          if ! lxc list &>/dev/null; then
-            sudo lxd init --auto
-          fi
-
       - name: 🧪 Build and test snap on arm64
-        run: snapcraft test
+        uses: canonical/craft-actions/snapcraft/pack@v1
+        with:
+          test: true
